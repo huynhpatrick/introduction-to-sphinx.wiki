@@ -2,11 +2,11 @@
 
 See the current state of this step by checking out the tag ``checkpoint-1``
 
-The module to be documented is an example module to analyse Cable-Driven Parallel Robots. All implementations are dummy implementation to not distract from the focus of this guide.
+The module to be documented is an example module to analyze Cable-Driven Parallel Robots. All implementations are dummy implementation to not distract from the focus of this guide.
 
 ![cdpr_analysis_class_diagram](https://github.com/user-attachments/assets/319cbb87-c5ab-4f25-ae58-15700e451c9d)
 
-The subpackage 'model' is meant to model a Cable-Driven Parallel Robot. It can be saved and loaded into a file with xml format. Using this mode, the forward and inverse kinematics can be calculated.
+The sub-package 'model' is meant to model a Cable-Driven Parallel Robot. It can be saved and loaded into a file with .xml format. Using this mode, the forward and inverse kinematics can be calculated.
 
 # Step 2: Installing sphinx
 
@@ -45,4 +45,37 @@ Compare with the tag ``checkpoint-3`` if problems arise.
 
 Now onto actually writing some documentation. The first step shall be to write an installation guide. Create the file ``doc/source/usage.rst`` with the content
 
+    Usage
+    =====
 
+    Installation
+    ------------
+
+    Clone this repo and install the module by running
+
+    .. code-block:: console
+
+        pip install .
+
+Every created file will need to be referenced in the ``toctree`` of ``doc/source/index.rst``. Edit ``doc/source/index.rst``:
+
+    cdpr_analysis documentation
+    ===========================
+
+    .. toctree::
+       :maxdepth: 2
+       :caption: Contents:
+
+       usage
+
+A common pitfall is the alignment of ``usage``: Make sure that the ``u`` aligns exactly under the ``:`` of ``:caption:``.
+
+Build the documentation by running the ``sphinx-build`` command from above
+
+    sphinx-build doc/source doc/build
+
+The procedure to add more chapters stays the same:
+
+1. Create a file
+2. Reference this file in ``docs/source/index.rst`` by adding its filename without extension
+to the ``toctree``
