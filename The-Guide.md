@@ -74,8 +74,169 @@ Build the documentation by running the ``sphinx-build`` command from above
 
     sphinx-build doc/source doc/build
 
+Refer to the tag ``checkpoint-4`` if problems arise.
+
 The procedure to add more chapters stays the same:
 
 1. Create a file
 2. Reference this file in ``docs/source/index.rst`` by adding its filename without extension
 to the ``toctree``
+
+## Documenting the API
+
+With Sphinx you are able to automatically generate the API documentation from docstrings. But they have to be written in the proper format in order to be parsed properly. A good reference for docstrings can be found [here](https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html) which illustrates the format
+
+    """[Summary]
+
+    :param [ParamName]: [ParamDescription], defaults to [DefaultParamVal]
+    :type [ParamName]: [ParamType](, optional)
+    ...
+    :raises [ErrorType]: [ErrorDescription]
+    ...
+    :return: [ReturnDescription]
+    :rtype: [ReturnType]
+    """
+
+Feel free to write your own documentation for the example module. Otherwise checkout the tag ``checkpoint-5``.
+
+Make sure that you install the python module before building the documentation when you have updated a docstring.
+
+The Extension ``sphinx.ext.autosummary`` is able to automatically create the api documentation. Add ``sphinx.ext.autosummary`` by editing ``docs/source/conf.py``
+
+    extensions = [
+        'sphinx.ext.autosummary'
+    ]
+
+Now create ``docs/source/api.rst`` with the content
+
+    API
+    ===
+
+    .. autosummary::
+        :toctree: generated
+        :recursive:
+
+        cdpr_analysis
+
+You might need to run the ``sphinx-build`` command twice to make warnings disappear.
+
+Refer to the tag ``checkpoint-6`` if problems arise.
+
+The default behavior of ``sphinx.ext.autosummary`` does not include the fields and methods of a class into the API documentation. But it is possible to add this through templates.
+Add a file ``docs/source/_templates/class.rst`` with the content
+
+    {{ fullname | escape | underline}}
+
+    .. currentmodule:: {{ module }}
+
+    .. autoclass:: {{ objname }}
+        :members:
+        :show-inheritance:  
+        :inherited-members: 
+
+        {% block methods %}
+        .. automethod:: __init__
+
+        {% if methods %}
+        .. rubric:: {{ _('Methods') }}
+
+        .. autosummary::
+        {% for item in methods %}
+            ~{{ name }}.{{ item }}
+        {%- endfor %}
+        {% endif %}
+        {% endblock %}
+
+        {% block attributes %}
+        {% if attributes %}
+        .. rubric:: {{ _('Attributes') }}
+
+        .. autosummary::
+        {% for item in attributes %}
+            ~{{ name }}.{{ item }}
+        {%- endfor %}
+        {% endif %}
+        {% endblock %}
+
+and a file ``docs/source/_templates/modules.rst`` with the content
+
+    {{ fullname | escape | underline}}
+
+    .. automodule:: {{ fullname }}
+        
+        {% block attributes %}
+        {% if attributes %}
+        .. rubric:: Module Attributes
+
+        .. autosummary::
+            :toctree:
+        {% for item in attributes %}
+            {{ item }}
+        {%- endfor %}
+        {% endif %}
+        {% endblock %}
+
+        {% block functions %}
+        {% if functions %}
+        .. rubric:: {{ _('Functions') }}
+
+        .. autosummary::
+            :toctree:
+        {% for item in functions %}
+            {{ item }}
+        {%- endfor %}
+        {% endif %}
+        {% endblock %}
+
+        {% block classes %}
+        {% if classes %}
+        .. rubric:: {{ _('Classes') }}
+
+        .. autosummary::
+            :toctree: 
+            :template: class.rst 
+        {% for item in classes %}
+            {{ item }}
+        {%- endfor %}
+        {% endif %}
+        {% endblock %}
+
+        {% block exceptions %}
+        {% if exceptions %}
+        .. rubric:: {{ _('Exceptions') }}
+
+        .. autosummary::
+            :toctree: 
+        {% for item in exceptions %}
+            {{ item }}
+        {%- endfor %}
+        {% endif %}
+        {% endblock %}
+
+        {% block modules %}
+        {% if modules %}
+        .. rubric:: Modules
+
+    .. autosummary::
+        :toctree:
+        :template: module.rst 
+        :recursive:
+        {% for item in modules %}
+        {{ item }}
+        {%- endfor %}
+        {% endif %}
+        {% endblock %}
+
+To apply these templates, you will need to edit ``doc/source/api.rst``:
+
+    API
+    ===
+
+    .. autosummary::
+        :toctree: generated
+        :template: module.rst
+        :recursive:
+
+        cdpr_analysis
+
+To see the current state of the project, checkout tag ``checkpoint-7``.
