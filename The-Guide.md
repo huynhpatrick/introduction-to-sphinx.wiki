@@ -240,3 +240,7 @@ To apply these templates, you will need to edit ``doc/source/api.rst``:
         cdpr_analysis
 
 To see the current state of the project, checkout tag ``checkpoint-7``.
+
+## Step 4: What's next?
+
+Now we have written an installation guide and the API documentation. This guide should have covered the introduction into writing documentation for a python module using sphinx. The next steps would be to deploy generated html documentation somewhere and add usage examples.
