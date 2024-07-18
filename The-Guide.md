@@ -79,7 +79,7 @@ Refer to the tag ``checkpoint-4`` if problems arise.
 The procedure to add more chapters stays the same:
 
 1. Create a file
-2. Reference this file in ``docs/source/index.rst`` by adding its filename without extension
+2. Reference this file in ``doc/source/index.rst`` by adding its filename without extension
 to the ``toctree``
 
 ## Documenting the API
@@ -101,13 +101,13 @@ Feel free to write your own documentation for the example module. Otherwise chec
 
 Make sure that you install the python module before building the documentation when you have updated a docstring.
 
-The Extension ``sphinx.ext.autosummary`` is able to automatically create the api documentation. Add ``sphinx.ext.autosummary`` by editing ``docs/source/conf.py``
+The Extension ``sphinx.ext.autosummary`` is able to automatically create the api documentation. Add ``sphinx.ext.autosummary`` by editing ``doc/source/conf.py``
 
     extensions = [
         'sphinx.ext.autosummary'
     ]
 
-Now create ``docs/source/api.rst`` with the content
+Now create ``doc/source/api.rst`` with the content
 
     API
     ===
@@ -123,7 +123,7 @@ You might need to run the ``sphinx-build`` command twice to make warnings disapp
 Refer to the tag ``checkpoint-6`` if problems arise.
 
 The default behavior of ``sphinx.ext.autosummary`` does not include the fields and methods of a class into the API documentation. But it is possible to add this through templates.
-Add a file ``docs/source/_templates/class.rst`` with the content
+Add a file ``doc/source/_templates/class.rst`` with the content
 
     {{ fullname | escape | underline}}
 
@@ -158,7 +158,7 @@ Add a file ``docs/source/_templates/class.rst`` with the content
         {% endif %}
         {% endblock %}
 
-and a file ``docs/source/_templates/modules.rst`` with the content
+and a file ``doc/source/_templates/modules.rst`` with the content
 
     {{ fullname | escape | underline}}
 
