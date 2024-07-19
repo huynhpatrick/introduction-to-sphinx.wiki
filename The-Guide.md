@@ -119,6 +119,7 @@ Now create ``doc/source/api.rst`` with the content
         cdpr_analysis
 
 You might need to run the ``sphinx-build`` command twice to make warnings disappear.
+Don't forget to reference ``doc/source/api.rst`` in the ``toctree`` of ``doc/source/index.rst`` by appending ``api`` as described in the previous section.
 
 Refer to the tag ``checkpoint-6`` if problems arise.
 
